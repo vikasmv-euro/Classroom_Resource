@@ -1,0 +1,259 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Introduction to Data Science</title>
+<style>
+:root{box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px);
+--bg:#f6f8fc;--card:#fff;--tx:#1b2433;--mut:#5a6578;--pri:#3b5bdb;--acc:#f59f00;--ok:#2f9e44;--bad:#e03131;--bd:#dde3ee;--soft:#e8edff;color-scheme:light}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10141c;--card:#1a2030;--tx:#eef1f8;--mut:#a3adc2;--pri:#8ea2ff;--acc:#ffc247;--ok:#51cf66;--bad:#ff6b6b;--bd:#2c354a;--soft:#232b45;color-scheme:dark}}
+:root[data-theme="dark"]{--bg:#10141c;--card:#1a2030;--tx:#eef1f8;--mut:#a3adc2;--pri:#8ea2ff;--acc:#ffc247;--ok:#51cf66;--bad:#ff6b6b;--bd:#2c354a;--soft:#232b45;color-scheme:dark}
+*,*:before,*:after{box-sizing:inherit}
+html{scroll-behavior:smooth;scroll-padding-top:60px}
+body{margin:0;background:var(--bg);color:var(--tx);font:clamp(19px,2.4vw,24px)/1.6 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+nav{position:sticky;top:0;z-index:5;background:var(--card);border-bottom:1px solid var(--bd);display:flex;gap:4px;overflow-x:auto;padding:8px 10px}
+nav a{white-space:nowrap;color:var(--tx);text-decoration:none;padding:8px 16px;border-radius:99px;font-size:19px;font-weight:600}
+nav a:hover{background:var(--soft)}
+header{text-align:center;padding:40px 16px 30px;background:linear-gradient(135deg,#3b5bdb,#7048e8);color:#fff}
+header h1{margin:8px 0;font-size:clamp(36px,7vw,64px)}
+header p{font-size:clamp(20px,3vw,28px);max-width:820px;margin:0 auto;opacity:.95}
+section{max-width:1100px;margin:0 auto;padding:36px 16px}
+h2{font-size:clamp(30px,5vw,46px);margin:0 0 8px}
+.lead{color:var(--mut);margin:0 0 18px}
+.grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(250px,1fr));gap:16px}
+.card{background:var(--card);border:1px solid var(--bd);border-radius:16px;padding:16px}
+.card h3{margin:6px 0;font-size:1.25em}
+.big{font-size:64px;line-height:1.1}
+button{font:inherit;cursor:pointer;border:1px solid var(--bd);background:var(--card);color:var(--tx);border-radius:14px;padding:12px 20px}
+button:hover{border-color:var(--pri)}
+button.on{background:var(--pri);color:#fff;border-color:var(--pri)}
+.dom{text-align:left;width:100%}
+.dom.on{background:var(--soft);color:var(--tx);border-color:var(--pri)}
+.panel{margin-top:14px;background:var(--soft);border-radius:14px;padding:14px 16px;min-height:60px}
+.row{display:flex;flex-wrap:wrap;gap:8px;margin:10px 0}
+input[type=text]{font:inherit;padding:10px;border-radius:10px;border:1px solid var(--bd);background:var(--card);color:var(--tx);width:120px;text-align:center;font-size:30px}
+.bin{font:600 36px ui-monospace,Menlo,monospace;letter-spacing:2px;color:var(--pri);word-break:break-all}
+.tree{display:flex;flex-direction:column;align-items:center;gap:8px;text-align:center;font-size:20px}
+.tree .lv{display:flex;gap:8px;flex-wrap:wrap;justify-content:center}
+.tag{padding:6px 12px;border-radius:10px;color:#fff;font-weight:600}
+.t1{background:#7048e8}.t2{background:#3b5bdb}.t3{background:#e8590c}.t4{background:#2f9e44}.t5{background:#c2255c}
+.steps{display:flex;gap:6px;overflow-x:auto;padding-bottom:6px}
+.steps button{flex:1;min-width:120px;text-align:center;padding:12px 6px}
+.steps .ic{font-size:40px;display:block}
+.tabs{display:flex;gap:8px;flex-wrap:wrap}
+ul{padding-left:20px;margin:8px 0}
+.opt{display:block;width:100%;text-align:left;margin:6px 0}
+.opt.right{background:var(--ok);color:#fff;border-color:var(--ok)}
+.opt.wrong{background:var(--bad);color:#fff;border-color:var(--bad)}
+.fb{min-height:24px;font-weight:600;margin-top:8px}
+.bar{height:8px;border-radius:9px;background:var(--bd);overflow:hidden;margin-bottom:12px}
+.bar i{display:block;height:100%;background:var(--pri);width:0;transition:width .3s}
+.ghost{background:transparent}
+#notes{max-width:1200px;--nz:1}
+.nz{display:flex;gap:8px;align-items:center;margin-bottom:14px;flex-wrap:wrap}
+.nz button{font-size:20px;font-weight:700;padding:8px 18px}
+.nt{display:grid;grid-template-columns:repeat(auto-fit,minmax(min(100%,460px),1fr));gap:16px}
+.nb{border-radius:20px;padding:20px 24px;color:#fff;font-size:calc(clamp(24px,3vw,34px)*var(--nz));line-height:1.35;font-weight:600}
+.nb h3{margin:0 0 8px;font-size:1.3em;font-weight:900;letter-spacing:.3px}
+.nb p{margin:6px 0}
+.nb b{background:#fff;color:#111;padding:0 10px;border-radius:8px;white-space:nowrap}
+.n1{background:#5f3dc4}.n2{background:#1864ab}.n3{background:#d9480f}.n4{background:#2b8a3e}.n5{background:#a61e4d}.n6{background:#0b7285}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.chap{display:inline-block;background:#ffd43b;color:#1b2433;font-weight:900;font-size:clamp(22px,4.5vw,36px);letter-spacing:3px;padding:8px 28px;border-radius:99px;box-shadow:0 4px 0 #f08c00}
+footer{text-align:center;color:var(--mut);padding:24px 16px 40px;font-size:18px}
+svg{max-width:100%;height:auto}
+</style>
+</head>
+<body>
+<nav>
+<a href="#ai">AI &amp; Domains</a><a href="#data">What is Data?</a><a href="#types">Types of Data</a><a href="#life">Life Cycle</a><a href="#apps">Applications</a><a href="#quiz">Quiz</a><a href="#notes">📌 Notes</a>
+</nav>
+
+<header>
+<div class="chap">CHAPTER 7</div>
+<h1>Introduction to Data Science</h1>
+<p>Learn what AI and data science are, how data becomes decisions, and where it is used every day.</p>
+</header>
+
+<section id="ai">
+<h2>🧠 AI and its Domains</h2>
+<p class="lead">Netflix seems to know what you like. That’s AI at work. AI is like the <b>brain</b>, and data science is the <b>detective</b> that finds patterns and gives AI the clues.</p>
+<div class="card"><b>Artificial Intelligence (AI)</b> is the intelligence shown by machines: the ability of a computer to perform tasks that would normally need human intelligence.</div>
+<p><b>Tap a domain</b> to explore it:</p>
+<div class="grid">
+<button class="dom card on" data-d="0"><span class="big">📊</span><h3>Data Science</h3></button>
+<button class="dom card" data-d="1"><span class="big">👁️</span><h3>Computer Vision</h3></button>
+<button class="dom card" data-d="2"><span class="big">💬</span><h3>Natural Language Processing</h3></button>
+</div>
+<div class="panel" id="domP"></div>
+</section>
+
+<section id="data">
+<h2>💾 Introduction to Data</h2>
+<p class="lead">Data is the fuel for AI. It consists of facts and figures that can be processed into information.</p>
+<div class="grid">
+<div class="card"><span class="big">📝</span><h3>Text</h3>Articles, newspapers, books</div>
+<div class="card"><span class="big">🎧</span><h3>Audio</h3>Songs, speeches, news</div>
+<div class="card"><span class="big">🖼️</span><h3>Image</h3>Pictures, scanned images and documents</div>
+<div class="card"><span class="big">🎬</span><h3>Video</h3>Movies, online lectures, YouTube</div>
+</div>
+<div class="card" style="margin-top:14px">
+<h3>🔢 Try it: how computers store data</h3>
+<p>Computers keep data in <b>binary</b>, using only two states: <b>0</b> and <b>1</b>. Type any letter or digit:</p>
+<input type="text" id="bi" maxlength="1" value="A" aria-label="character">
+<div class="bin" id="bo"></div>
+<small style="color:var(--mut)">The computer converts data to binary to process it, then changes it back so you can understand it.</small>
+</div>
+<div class="panel">💡 <b>Know the fact:</b> Every minute, 600+ hours of video are uploaded to social media, creating tons of new data.</div>
+
+<div class="card" style="margin-top:14px">
+<h3>✅ Activity: where is data being collected?</h3>
+<p>Tap the situations where you think data is being collected.</p>
+<div class="row" id="act1"></div>
+<div class="fb" id="act1f"></div>
+</div>
+</section>
+
+<section id="types">
+<h2>🔠 Types of Data</h2>
+<p class="lead">Data is either <b>quantitative</b> (numbers) or <b>qualitative</b> (features).</p>
+<div class="card tree">
+<span class="tag t1">Types of Data</span>
+<div class="lv"><div><span class="tag t2">Quantitative</span><div class="lv" style="margin-top:8px"><span class="tag t3">Discrete</span><span class="tag t3">Continuous</span></div></div>
+<div><span class="tag t4">Qualitative</span><div class="lv" style="margin-top:8px"><span class="tag t5">Nominal</span><span class="tag t5">Ordinal</span></div></div></div>
+</div>
+<div class="grid" style="margin-top:14px">
+<div class="card"><span class="big">📏</span><h3>Continuous</h3>Any value in a range, including decimals. <i>Height 4 ft 11 in, temperature 24 °C.</i></div>
+<div class="card"><span class="big">🔢</span><h3>Discrete</h3>Fixed whole values that can’t be divided further. <i>Students in a class, books on a shelf.</i></div>
+<div class="card"><span class="big">🎨</span><h3>Nominal</h3>Names or labels with no order. <i>Red, blue, green; apple, banana, mango.</i></div>
+<div class="card"><span class="big">🥇</span><h3>Ordinal</h3>Shows order or rank. <i>1st, 2nd, 3rd; poor, average, excellent.</i></div>
+</div>
+
+<div class="card" style="margin-top:14px">
+<h3>Quantitative vs Qualitative</h3>
+<div style="overflow-x:auto"><table style="border-collapse:collapse;width:100%;min-width:420px">
+<tr style="text-align:left"><th style="padding:8px;border-bottom:1px solid var(--bd)">Qualitative</th><th style="padding:8px;border-bottom:1px solid var(--bd)">Quantitative</th></tr>
+<tr><td style="padding:8px">Describes qualities or features</td><td>Describes quantity or amount</td></tr>
+<tr><td style="padding:8px">Expressed in words</td><td>Expressed in numbers</td></tr>
+<tr><td style="padding:8px">Collected through observation</td><td>Collected using measuring tools</td></tr>
+<tr><td style="padding:8px">Sweet mango, red dress</td><td>25 students, 2.5 kg, 38 °C</td></tr></table></div>
+</div>
+
+<div class="card" style="margin-top:14px">
+<h3>🎮 Game: sort the data</h3>
+<div class="bar"><i id="gb"></i></div>
+<p id="gq" style="font-size:30px;font-weight:700;margin:6px 0"></p>
+<div class="row"><button data-a="Discrete">Discrete</button><button data-a="Continuous">Continuous</button><button data-a="Nominal">Nominal</button><button data-a="Ordinal">Ordinal</button></div>
+<div class="fb" id="gf"></div>
+<div id="gs" style="color:var(--mut)"></div>
+</div>
+
+<div class="panel"><b>📚 Library example:</b> A librarian sees fewer visitors. <b>Quantitative:</b> visits per month, books borrowed or returned late. <b>Qualitative:</b> are books interesting? Is the seating comfortable? Is it too noisy?</div>
+</section>
+
+<section id="life">
+<h2>🔄 Life Cycle of Data Science</h2>
+<p class="lead">Five steps help data scientists turn raw data into smart decisions. Tap each step.</p>
+<div class="steps" id="steps"></div>
+<div class="panel" id="stepP"></div>
+<div class="row"><button class="ghost" id="prev">← Previous</button><button class="ghost" id="next">Next →</button></div>
+</section>
+
+<section id="apps">
+<h2>🌍 Applications of Data Science</h2>
+<p class="lead">Data science helps organisations make better decisions by collecting and analysing data.</p>
+<div class="tabs" id="tabs"></div>
+<div class="panel" id="appP"></div>
+<div class="card" style="margin-top:14px"><b>🌟 Real life:</b> YouTube, Spotify, Roblox and Amazon use your searches and history, plus choices of similar users, to give better suggestions. This is called <b>data analysis</b>.<br><br><b>📦 Big Data</b> is a huge amount of data created very fast in many forms. Simple tools like spreadsheets can’t handle it, so special tools are needed.</div>
+</section>
+
+<section id="quiz">
+<h2>🏆 Test Yourself</h2>
+<p class="lead">Five quick questions on the chapter.</p>
+<div class="card"><div class="bar"><i id="qb"></i></div><div id="qa"></div></div>
+</section>
+
+<section>
+<div class="card"><h3>📝 Recap: Now you know…</h3><ul>
+<li>AI is the intelligence shown by machines.</li>
+<li>Data science, computer vision and NLP are AI’s three main domains.</li>
+<li>Data consists of facts and figures that can be processed into information.</li>
+<li>Quantitative data is measured in numbers; qualitative data describes how something looks, feels or behaves.</li>
+<li>A data scientist uses tools, programs and AI models to study data.</li>
+<li>Life cycle: capture, maintain, process, analyse, communicate.</li></ul></div>
+</section>
+<section id="notes">
+<h2 style="font-size:clamp(30px,5vw,48px)">NOTES</h2>
+<div class="nz"><span style="font-size:18px">Text size:</span><button id="nm">A −</button><button id="np">A +</button></div>
+<div class="nt">
+<div class="nb n1"><h3>🧠 1. AI &amp; Domains</h3><p><b>AI</b> is the intelligence shown by machines. It works like a brain. 🧠</p><p><b>Data science</b> is like a detective. It finds patterns and clues in data. 🕵️</p><p>AI has three domains: <b>Data Science</b>, <b>Computer Vision</b> 👁️ and <b>Natural Language Processing</b>. 💬</p></div>
+<div class="nb n2"><h3>💾 2. What is Data?</h3><p><b>Data</b> means facts and figures. It is the fuel for AI. ⛽</p><p>Data can come in four forms: 📝 text, 🎧 audio, 🖼️ image and 🎬 video.</p><p>A computer stores data using only <b>0</b> and <b>1</b>.</p></div>
+<div class="nb n3"><h3>🔢 3. Quantitative Data (Numbers)</h3><p><b>Discrete</b> data has whole numbers that cannot be divided.<br>Example: 25 students 👨‍🎓</p><p><b>Continuous</b> data can take any value, even decimals.<br>Example: 24 °C 🌡️ and 4 ft 11 in 📏</p></div>
+<div class="nb n4"><h3>🎨 4. Qualitative Data (Features)</h3><p><b>Nominal</b> data is used to name things. It has no order.<br>Example: red, blue, mango 🥭</p><p><b>Ordinal</b> data shows order or rank.<br>Example: 1st, 2nd, 3rd 🥇 and poor, average, excellent.</p></div>
+<div class="nb n5"><h3>🔄 5. Life Cycle</h3><div class="flow"><b>1 Capture</b> ➜ <b>2 Maintain</b> ➜ <b>3 Process</b> ➜ <b>4 Analyse</b> ➜ <b>5 Communicate</b></div><p>The life cycle has five steps. We collect data, clean it, prepare it, analyse it and share the results as graphs.</p></div>
+<div class="nb n6"><h3>🌍 6. Applications</h3><p>Data science is used in many areas:</p><p>🏦 Banking, 🏥 Healthcare, 🛒 E-commerce, 🚗 Transport and 🛡️ Fraud Detection.</p><p>Netflix, YouTube, Google Maps and Amazon all use <b>data science</b> to help us.</p></div>
+</div>
+</section>
+<footer>Made for classroom learning 🎓</footer>
+
+<script>
+const $=s=>document.querySelector(s);
+// Domains
+const doms=[
+["📊 Data Science","Collecting, organising, analysing and interpreting data to extract useful information. It helps machines learn from data and make decisions or predictions.","Example: Netflix recommending a show."],
+["👁️ Computer Vision (CV)","Creating digital systems that can process, interpret and understand visual inputs such as pictures or videos, in a way similar to how humans do.","Example: a phone unlocking with your face."],
+["💬 Natural Language Processing (NLP)","The ability of machines to interpret and understand human language.","Example: a chatbot answering a question."]];
+function showDom(i){document.querySelectorAll('.dom').forEach((b,j)=>b.classList.toggle('on',i==j));$('#domP').innerHTML=`<h3 style="margin:0 0 6px">${doms[i][0]}</h3>${doms[i][1]}<br><i>${doms[i][2]}</i>`}
+document.querySelectorAll('.dom').forEach(b=>b.onclick=()=>showDom(+b.dataset.d));showDom(0);
+// Binary
+function bin(){const v=$('#bi').value;$('#bo').textContent=v?v.charCodeAt(0).toString(2).padStart(8,'0'):'';}
+$('#bi').oninput=bin;bin();
+// Activity 1
+const a1=[["🏃 Fitness band counting steps",1],["👩‍🏫 Teacher writing on a whiteboard",0],["🍳 Mother cooking in the kitchen",0],["▶️ YouTube showing videos you might like",1]];
+const a1s=new Set();
+a1.forEach((x,i)=>{const b=document.createElement('button');b.textContent=x[0];b.onclick=()=>{b.classList.toggle('on');b.classList.contains('on')?a1s.add(i):a1s.delete(i);const ok=a1.every((y,j)=>!!y[1]==a1s.has(j));$('#act1f').textContent=ok?'✅ Correct! The band and YouTube both collect data.':'';};$('#act1').appendChild(b)});
+// Game
+const items=[["Number of students in a class","Discrete"],["A person’s height: 4 ft 11 in","Continuous"],["Eye colour: brown","Nominal"],["Rating: poor, average, excellent","Ordinal"],["Today’s temperature: 24 °C","Continuous"],["Books on a shelf","Discrete"],["Fruits: apple, banana, mango","Nominal"],["Ranks: 1st, 2nd, 3rd","Ordinal"]];
+let gi=0,gs=0,lock=false;
+function gShow(){if(gi>=items.length){$('#gq').textContent='🎉 Finished!';$('#gs').innerHTML=`Score: ${gs}/${items.length} <button id="gr">Play again</button>`;$('#gr').onclick=()=>{gi=0;gs=0;gShow()};$('#gf').textContent='';$('#gb').style.width='100%';return}
+$('#gq').textContent=items[gi][0];$('#gs').textContent=`Score: ${gs}/${gi}`;$('#gf').textContent='';$('#gb').style.width=gi/items.length*100+'%';lock=false}
+document.querySelectorAll('#types [data-a]').forEach(b=>b.onclick=()=>{if(lock||gi>=items.length)return;lock=true;const ok=b.dataset.a==items[gi][1];if(ok)gs++;$('#gf').textContent=ok?'✅ Correct!':'❌ It is '+items[gi][1];$('#gf').style.color=ok?'var(--ok)':'var(--bad)';gi++;setTimeout(gShow,1100)});
+gShow();
+// Life cycle
+const st=[["📥","Capture","Raw data is collected from trusted sources: text, numbers, images or videos, from computers, mobile devices or sensors in real time.",["Data acquisition","Data entry","Signal reception","Data extraction"]],
+["🗄️","Maintain","Data may be structured (tables) or unstructured (pictures, free text). It is cleaned and organised by removing mistakes, duplicates and formatting issues, then stored in a data warehouse.",["Data warehousing","Data cleansing","Data staging","Data processing"]],
+["⚙️","Process","The data scientist checks for patterns, missing values and types of data, giving it shape and structure so computers can understand and analyse it.",["Data mining","Clustering/classification","Data modelling","Data summarisation"]],
+["🔍","Analyse","The most important step. Scientific methods extract meaningful insights, helping make predictions and understand trends.",["Exploratory/confirmatory","Predictive analysis","Regression and text mining","Qualitative analysis"]],
+["📢","Communicate","Results are shared as graphs, charts and reports (using tools like Python or R) so decision makers can take the right actions.",["Data reporting","Data visualisation","Business intelligence","Decision making"]]];
+let si=0;const sb=$('#steps');
+st.forEach((s,i)=>{const b=document.createElement('button');b.innerHTML=`<span class="ic">${s[0]}</span>${i+1}. ${s[1]}`;b.onclick=()=>sS(i);sb.appendChild(b)});
+function sS(i){si=i;sb.querySelectorAll('button').forEach((b,j)=>b.classList.toggle('on',i==j));const s=st[i];$('#stepP').innerHTML=`<h3 style="margin:0 0 6px">${s[0]} Step ${i+1}: ${s[1]}</h3>${s[2]}<ul>${s[3].map(x=>`<li>${x}</li>`).join('')}</ul>${i==2?'<i>🗺️ AI Connect: Google Maps collects traffic data, and AI finds the fastest route.</i>':''}`}
+$('#prev').onclick=()=>sS(Math.max(0,si-1));$('#next').onclick=()=>sS(Math.min(4,si+1));sS(0);
+// Applications
+const ap=[["🏦","Banking","Data science has made banking automated, smarter and independent.",["Detect fraud by spotting unusual transactions","Suggest loan options from a customer’s data","Chatbots answer customer questions quickly"]],
+["🏥","Healthcare","Helps doctors and patients in many ways.",["Classification algorithms help detect diseases like cancer early","Smart devices track heart rate and blood pressure so doctors can monitor remotely","Manages hospital records and improves care"]],
+["🛒","E-commerce","Online shopping is more personalised.",["Recommends products from your browsing and purchase history","Helps businesses understand preferences, manage stock and improve delivery"]],
+["🚗","Transport","Changing the way we travel.",["Self-driving cars make decisions, follow traffic rules and keep improving","GPS suggests the best route using current traffic and real-time feedback"]],
+["🛡️","Fraud Detection","Protects us in various ways.",["Algorithms look for unusual patterns and alert authorities","Payment apps raise an alert for sudden large payments"]]];
+const tb=$('#tabs');
+ap.forEach((a,i)=>{const b=document.createElement('button');b.textContent=a[0]+' '+a[1];b.onclick=()=>aS(i);tb.appendChild(b)});
+function aS(i){tb.querySelectorAll('button').forEach((b,j)=>b.classList.toggle('on',i==j));const a=ap[i];$('#appP').innerHTML=`<div class="big">${a[0]}</div><h3 style="margin:6px 0">${a[1]}</h3>${a[2]}<ul>${a[3].map(x=>`<li>${x}</li>`).join('')}</ul>`}
+aS(0);
+// Quiz
+const qs=[["Which AI domain focuses on creating digital systems that process visual inputs?",["Data Science","Computer Vision","NLP"],1],
+["Number of books on a shelf is which type of data?",["Discrete","Continuous","Nominal"],0],
+["Ratings like poor, average and excellent are…",["Nominal","Discrete","Ordinal"],2],
+["Which life cycle step comes after Process?",["Capture","Analyse","Maintain"],1],
+["Which tool is used to collect quantitative data?",["Thermometer","Taste","Smell"],0]];
+let qi=0,qsc=0;
+function qShow(){$('#qb').style.width=qi/qs.length*100+'%';const w=$('#qa');
+if(qi>=qs.length){w.innerHTML=`<h3>🎉 You scored ${qsc}/${qs.length}</h3><button id="qr">Try again</button>`;$('#qr').onclick=()=>{qi=0;qsc=0;qShow()};return}
+const q=qs[qi];w.innerHTML=`<b>Q${qi+1}. ${q[0]}</b>`+q[1].map((o,i)=>`<button class="opt" data-i="${i}">${o}</button>`).join('')+'<div class="fb" id="qf"></div>';
+w.querySelectorAll('.opt').forEach(b=>b.onclick=()=>{const c=+b.dataset.i==q[2];if(c)qsc++;w.querySelectorAll('.opt').forEach((x,i)=>{x.disabled=true;if(i==q[2])x.classList.add('right')});if(!c)b.classList.add('wrong');$('#qf').textContent=c?'✅ Correct!':'❌ Not quite.';qi++;setTimeout(qShow,1200)})}
+qShow();
+let nzv=1;function nzs(d){nzv=Math.min(1.6,Math.max(.7,nzv+d));$('#notes').style.setProperty('--nz',nzv)}
+$('#nm').onclick=()=>nzs(-.1);$('#np').onclick=()=>nzs(.1);
+</script>
+</body>
+</html>

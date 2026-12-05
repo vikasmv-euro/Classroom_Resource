@@ -1,0 +1,153 @@
+<!doctype html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Browse class-wise and chapter-wise learning materials.">
+  <title>Classroom Library</title>
+  <style>
+    :root {
+      color-scheme: light;
+      --ink: #17233b;
+      --muted: #64748b;
+      --brand: #3157d5;
+      --line: #e2e8f0;
+      --surface: #fff;
+      --background: #f5f7fb;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; background: var(--background); color: var(--ink); font: 16px/1.5 system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif; }
+    a { color: inherit; }
+    .hero { padding: 54px 24px 42px; color: white; background: linear-gradient(120deg, #19347b, #456ce4); }
+    .hero-inner, main { width: min(1050px, 100% - 40px); margin: 0 auto; }
+    .eyebrow { margin: 0 0 8px; color: #d7e1ff; font-size: .82rem; font-weight: 700; letter-spacing: .12em; text-transform: uppercase; }
+    h1 { margin: 0; font-size: clamp(2rem, 5vw, 3.2rem); line-height: 1.1; }
+    .intro { max-width: 620px; margin: 14px 0 0; color: #e7edff; }
+    main { padding: 30px 0 60px; }
+    .toolbar { display: grid; grid-template-columns: minmax(0, 1fr) 220px; gap: 12px; margin-bottom: 28px; }
+    input, select { width: 100%; min-height: 46px; padding: 10px 13px; border: 1px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink); font: inherit; }
+    input:focus, select:focus, a:focus-visible { outline: 3px solid #9bb2ff; outline-offset: 2px; }
+    .class-section { margin: 0 0 26px; padding: 22px; border: 1px solid var(--line); border-radius: 16px; background: var(--surface); box-shadow: 0 5px 18px #17233b08; }
+    .class-heading { display: flex; align-items: baseline; justify-content: space-between; gap: 12px; margin-bottom: 15px; }
+    h2 { margin: 0; font-size: 1.35rem; }
+    .count { color: var(--muted); font-size: .9rem; }
+    .chapters { display: grid; grid-template-columns: repeat(auto-fill, minmax(220px, 1fr)); gap: 12px; }
+    .chapter { display: block; min-height: 94px; padding: 15px; border: 1px solid var(--line); border-radius: 12px; text-decoration: none; transition: border-color .15s, transform .15s; }
+    .chapter:hover { transform: translateY(-2px); border-color: var(--brand); }
+    .chapter-title { display: block; color: var(--brand); font-weight: 700; }
+    .chapter-note { display: block; margin-top: 5px; color: var(--muted); font-size: .9rem; }
+    .empty, .no-results { padding: 20px; border: 1px dashed #cbd5e1; border-radius: 12px; color: var(--muted); text-align: center; }
+    .empty { grid-column: 1 / -1; }
+    .no-results { background: white; }
+    footer { padding: 18px 24px; border-top: 1px solid var(--line); color: var(--muted); text-align: center; font-size: .9rem; }
+    [hidden] { display: none !important; }
+    @media (max-width: 620px) { .hero { padding: 40px 20px 34px; } .hero-inner, main { width: min(100% - 28px, 1050px); } .toolbar { grid-template-columns: 1fr; } .class-section { padding: 17px; } }
+  </style>
+</head>
+<body>
+  <header class="hero">
+    <div class="hero-inner">
+      <p class="eyebrow">Student learning hub</p>
+      <h1>Classroom Library</h1>
+      <p class="intro">Find your class and open a chapter to start learning. Use the search box to quickly find a class or chapter.</p>
+    </div>
+  </header>
+  <main>
+    <div class="toolbar" role="search">
+      <input id="search" type="search" placeholder="Search classes or chapters…" aria-label="Search classes or chapters">
+      <select id="class-filter" aria-label="Filter by class">
+        <option value="">All classes</option>
+      </select>
+    </div>
+    <div id="library" aria-live="polite"></div>
+    <p id="no-results" class="no-results" hidden>No classes or chapters match your search.</p>
+  </main>
+  <footer>Learning resources · Choose a class, then select a chapter</footer>
+  <script>
+    // Add each HTML page here. Keep its file path relative to this index.html.
+    // Example: { title: "Chapter 1 — ...", file: "class-8/chapter-1.html", description: "Optional short description" }
+    const classes = [
+      { name: "Class 8", chapters: [{ title: "Chapter 7 — Introduction to Data Science", file: "class-8chapter-7.html", description: "Optional short description" }] }
+    ];
+
+    const library = document.querySelector("#library");
+    const search = document.querySelector("#search");
+    const classFilter = document.querySelector("#class-filter");
+    const noResults = document.querySelector("#no-results");
+
+    for (const item of classes) {
+      const option = document.createElement("option");
+      option.value = item.name;
+      option.textContent = item.name;
+      classFilter.append(option);
+    }
+
+    function render() {
+      const query = search.value.trim().toLowerCase();
+      const selectedClass = classFilter.value;
+      library.replaceChildren();
+      let visibleClasses = 0;
+
+      for (const item of classes) {
+        if (selectedClass && item.name !== selectedClass) continue;
+        const matchingChapters = item.chapters.filter(chapter =>
+          `${chapter.title} ${chapter.description || ""}`.toLowerCase().includes(query)
+        );
+        if (query && !item.name.toLowerCase().includes(query) && matchingChapters.length === 0) continue;
+        visibleClasses++;
+
+        const section = document.createElement("section");
+        section.className = "class-section";
+        const heading = document.createElement("div");
+        heading.className = "class-heading";
+        const title = document.createElement("h2");
+        title.textContent = item.name;
+        const count = document.createElement("span");
+        count.className = "count";
+        count.textContent = `${item.chapters.length} ${item.chapters.length === 1 ? "chapter" : "chapters"}`;
+        heading.append(title, count);
+        section.append(heading);
+
+        const chapterList = document.createElement("div");
+        chapterList.className = "chapters";
+        if (item.chapters.length === 0) {
+          const empty = document.createElement("div");
+          empty.className = "empty";
+          empty.textContent = "Chapters will appear here soon.";
+          chapterList.append(empty);
+        } else {
+          for (const chapter of matchingChapters) {
+            const link = document.createElement("a");
+            link.className = "chapter";
+            link.href = chapter.file;
+            const chapterTitle = document.createElement("span");
+            chapterTitle.className = "chapter-title";
+            chapterTitle.textContent = chapter.title;
+            link.append(chapterTitle);
+            if (chapter.description) {
+              const note = document.createElement("span");
+              note.className = "chapter-note";
+              note.textContent = chapter.description;
+              link.append(note);
+            }
+            chapterList.append(link);
+          }
+          if (query && matchingChapters.length === 0) {
+            const empty = document.createElement("div");
+            empty.className = "empty";
+            empty.textContent = "No matching chapters in this class.";
+            chapterList.append(empty);
+          }
+        }
+        section.append(chapterList);
+        library.append(section);
+      }
+      noResults.hidden = visibleClasses !== 0;
+    }
+
+    search.addEventListener("input", render);
+    classFilter.addEventListener("change", render);
+    render();
+  </script>
+</body>
+</html>

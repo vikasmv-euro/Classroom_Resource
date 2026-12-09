@@ -1,0 +1,250 @@
+<!DOCTYPE html>
+<html lang="en"><head><meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>The Language Corps: Natural Language Processing</title>
+<link href="https://fonts.googleapis.com/css2?family=Bangers&family=Nunito:wght@400;700;800&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:dark;--bg:#0d1020;--panel:#171b33;--ink:#f6f1e4;--red:#e63946;--gold:#ffc83d;--teal:#2ec4b6;--mute:#a9adc8;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}
+*,*::before,*::after{box-sizing:inherit}
+html{scroll-padding-top:env(safe-area-inset-top,0px);scroll-behavior:smooth}
+body{margin:0;background:var(--bg) radial-gradient(rgba(255,255,255,.07) 1.2px,transparent 1.4px) 0 0/14px 14px;color:var(--ink);font:400 18px/1.6 Nunito,system-ui,sans-serif}
+h1,h2,h3{font-family:Bangers,Impact,sans-serif;font-weight:400;letter-spacing:.04em;margin:0;line-height:1.05}
+main{max-width:860px;margin:0 auto;padding:0 18px 60px}
+.hero{text-align:center;padding:48px 0 30px}
+.hero h1{font-size:clamp(46px,11vw,92px);color:var(--gold);text-shadow:4px 4px 0 var(--red),8px 8px 0 #000;transform:rotate(-2deg)}
+.hero h2{font-size:clamp(44px,10vw,84px);color:var(--gold);text-shadow:4px 4px 0 var(--red),8px 8px 0 #000;transform:rotate(-2deg)}
+.hero p{max-width:560px;margin:22px auto 0;color:var(--mute)}
+.btn{font:inherit;font-family:Bangers;font-size:22px;letter-spacing:.05em;background:var(--red);color:#fff;border:3px solid #000;box-shadow:4px 4px 0 #000;padding:8px 20px;cursor:pointer;margin-top:16px}
+.btn:hover{background:#ff4d5a}.btn:active{transform:translate(3px,3px);box-shadow:1px 1px 0 #000}
+.btn.alt{background:var(--teal);color:#06231f}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px}
+.chap{margin-top:46px}
+.chap>h2{font-size:clamp(32px,7vw,48px);color:var(--gold);text-shadow:3px 3px 0 #000}
+.chap>h2 small{display:block;font-size:20px;color:var(--teal);text-shadow:none}
+.panel{background:var(--panel);border:4px solid #000;box-shadow:7px 7px 0 var(--red);padding:20px 22px;margin:18px 0}
+.panel.demon{background:repeating-conic-gradient(#10392f 0 25%,#0b1f1b 0 50%) 0 0/36px 36px;box-shadow:7px 7px 0 var(--teal)}
+.say{display:flex;gap:12px;align-items:flex-start;margin:14px 0}
+.av{flex:none;width:52px;height:52px;border:3px solid #000;border-radius:50%;display:grid;place-items:center;font-size:28px;background:var(--gold)}
+.bub{background:#fff;color:#14172b;border:3px solid #000;border-radius:14px;padding:8px 14px;position:relative}
+.bub b{font-family:Bangers;letter-spacing:.04em;color:var(--red);font-weight:400}
+.def{border-left:8px solid var(--gold);background:rgba(255,200,61,.1);padding:10px 16px;margin:14px 0}
+.hidden{display:none}
+.try{margin:12px 0 0;color:var(--teal)}
+.def.ex{border-left-color:var(--teal);background:rgba(46,196,182,.1)}
+.ex ul{margin:6px 0 0;padding-left:22px}
+.ex li{margin:4px 0}
+.chap{scroll-margin-top:84px}
+#menu{position:sticky;top:env(safe-area-inset-top,0px);z-index:5;display:flex;gap:8px;overflow-x:auto;padding:10px 0;background:var(--bg);border-bottom:4px solid #000}
+#menu.hidden{display:none}
+#menu button{flex:none;font-family:Bangers;font-size:18px;letter-spacing:.04em;padding:6px 14px;border:3px solid #000;background:#2a3058;color:var(--ink);cursor:pointer}
+#menu button.on{background:var(--gold);color:#000;box-shadow:3px 3px 0 var(--red)}
+#flow{width:100%;max-width:640px;height:auto;display:block;margin:12px auto}
+#flow text{fill:var(--ink);font:700 15px Nunito,sans-serif}
+#flow text.sub{font-weight:400;font-size:13px;fill:var(--mute)}
+#flow text.num{fill:#000}
+#flow .nd rect,#flow .nd .b{fill:#222a4d;stroke:#000;stroke-width:3;transition:fill .3s}
+#flow .nd .n{fill:var(--gold);stroke:#000;stroke-width:3}
+#flow .nd.on rect{fill:var(--teal)}
+#flow .nd.on .b{fill:var(--gold)}
+#flow .nd.on text{fill:#06231f}
+.steps{display:flex;gap:6px;margin:10px 0}
+.steps i{flex:1;height:10px;background:#333a60;border:2px solid #000}.steps i.on{background:var(--teal)}
+.tabs{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.tabs button{font-family:Bangers;font-size:18px;letter-spacing:.04em;padding:6px 14px;border:3px solid #000;background:#2a3058;color:var(--ink);cursor:pointer}
+.tabs button[aria-selected=true]{background:var(--gold);color:#000;box-shadow:3px 3px 0 var(--red)}
+.chips{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.chip{border:3px solid #000;background:#fff;color:#14172b;padding:2px 12px;font-weight:800;cursor:pointer;font-family:inherit;font-size:17px;position:relative}
+.chip.tok{background:var(--teal);animation:pop .3s both}
+.chip.cut{background:#333;color:#888;text-decoration:line-through;animation:slash .35s}
+@keyframes pop{from{transform:scale(.3) rotate(-8deg);opacity:0}}
+@keyframes slash{0%{box-shadow:0 0 0 0 var(--red)}50%{box-shadow:0 0 0 8px var(--red)}100%{box-shadow:0 0 0 0 transparent}}
+input[type=text]{width:100%;font:inherit;padding:10px 12px;border:3px solid #000;background:#fff;color:#14172b}
+.two{display:grid;grid-template-columns:1fr 1fr;gap:16px}
+@media(max-width:600px){.two{grid-template-columns:1fr}}
+.card{border:4px solid #000;padding:16px;cursor:pointer;text-align:left;font:inherit;color:var(--ink);background:#2a1f3d;box-shadow:5px 5px 0 var(--gold)}
+.card h3{font-size:28px;color:var(--gold)}
+.card.blue{background:#13304a;box-shadow:5px 5px 0 var(--teal)}.card.blue h3{color:var(--teal)}
+.card p{margin:6px 0 0}
+.opt{display:block;width:100%;text-align:left;margin:8px 0;padding:10px 14px;border:3px solid #000;background:#fff;color:#14172b;font:700 17px Nunito;cursor:pointer}
+.opt.ok{background:#8be28b}.opt.no{background:#ff9aa2}
+.fb{min-height:1.6em;font-weight:800;color:var(--gold)}
+.hp{height:18px;border:3px solid #000;background:#333;margin:6px 0}.hp div{height:100%;background:var(--red);width:100%;transition:width .6s}
+.grid3{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:12px}
+.mini{border:3px solid #000;background:#222a4d;padding:10px 14px;font-size:16px}.mini b{color:var(--teal)}
+.slash{position:fixed;inset:0;pointer-events:none;z-index:9;background:linear-gradient(115deg,transparent 46%,#fff 49%,var(--teal) 51%,transparent 54%);opacity:0}
+.slash.go{animation:sl .45s}
+@keyframes sl{0%{opacity:1;clip-path:polygon(0 0,0 0,0 100%,0 100%)}60%{opacity:1;clip-path:polygon(0 0,100% 0,100% 100%,0 100%)}100%{opacity:0}}
+@media(prefers-reduced-motion:reduce){*{animation:none!important;transition:none!important}}
+footer{text-align:center;color:var(--mute);margin-top:50px}
+</style></head><body>
+<div class="slash" id="slash"></div>
+<main>
+<section class="hero">
+<h2>Chapter 7 · Natural Language Processing</h2>
+<p>A story where you help Kibo the robot and young Hari defeat the Gibberish Demon, and learn how computers understand human language.</p>
+
+</section>
+
+<nav id="menu" aria-label="Chapter sections"></nav>
+
+<section class="chap" id="c1">
+<h2>Introduction to NLP</h2>
+<div class="panel">
+<div class="def" id="d1"><b>Natural Language Processing (NLP)</b> is a domain of AI that enables computers to <b>understand, interpret and generate</b> human language. It studies words, context and patterns so machines can comprehend what we say.</div>
+</div>
+<div class="panel demon">
+<h3>Old way vs new way</h3>
+<p>For decades we talked to computers with keyboards and a mouse. NLP lets us give commands in our <b>own human language</b>, by voice or text.</p>
+</div>
+</section>
+
+<section class="chap">
+<h2>Working of NLP</h2>
+<div class="panel">
+<svg id="flow" viewBox="0 0 640 550" role="img" aria-label="How Alexa processes a voice command in five steps"><defs><marker id="ar" viewBox="0 0 10 10" refX="8" refY="5" markerWidth="7" markerHeight="7" orient="auto"><path d="M0 0L10 5L0 10z" fill="#f6f1e4"/></marker></defs>
+<text x="320" y="20" text-anchor="middle">NLP compares words with the Knowledge Base to find patterns or context</text>
+<rect x="170" y="36" width="300" height="36" rx="18" fill="#fff" stroke="#000" stroke-width="3"/><text x="320" y="60" text-anchor="middle" style="fill:#14172b">“Alexa, turn on the kitchen light.”</text>
+<g stroke="#f6f1e4" stroke-width="3" marker-end="url(#ar)"><line x1="320" y1="72" x2="320" y2="102"/><line x1="320" y1="166" x2="320" y2="190"/><line x1="320" y1="254" x2="320" y2="278"/><line x1="320" y1="342" x2="320" y2="366"/><line x1="320" y1="430" x2="320" y2="454"/></g>
+<g class="nd" data-i="0"><rect x="170" y="104" width="300" height="62" rx="10"/><circle class="n" cx="200" cy="135" r="15"/><text class="num" x="200" y="141" text-anchor="middle">1</text><text x="228" y="130">Voice recorded</text><text class="sub" x="228" y="150">Echo sends it to Amazon server</text></g>
+<g class="nd" data-i="1"><rect x="170" y="192" width="300" height="62" rx="10"/><circle class="n" cx="200" cy="223" r="15"/><text class="num" x="200" y="229" text-anchor="middle">2</text><text x="228" y="218">Broken into sounds</text><text class="sub" x="228" y="238">Instruction split into sounds</text></g>
+<g class="nd" data-i="2"><rect x="170" y="280" width="300" height="62" rx="10"/><circle class="n" cx="200" cy="311" r="15"/><text class="num" x="200" y="317" text-anchor="middle">3</text><text x="228" y="306">Sounds matched</text><text class="sub" x="228" y="326">Compared with memory database</text></g>
+<g class="nd" data-i="3"><rect x="170" y="368" width="300" height="62" rx="10"/><circle class="n" cx="200" cy="399" r="15"/><text class="num" x="200" y="405" text-anchor="middle">4</text><text x="228" y="394">Key words identified</text><text class="sub" x="228" y="414">turn on + kitchen + light</text></g>
+<g class="nd" data-i="4"><rect x="170" y="456" width="300" height="62" rx="10"/><circle class="n" cx="200" cy="487" r="15"/><text class="num" x="200" y="493" text-anchor="middle">5</text><text x="228" y="482">Action and reply</text><text class="sub" x="228" y="502">Light turns on, Alexa speaks</text></g>
+<text class="sub" x="150" y="138" text-anchor="end">At home</text><text class="sub" x="150" y="300" text-anchor="end">On the Amazon</text><text class="sub" x="150" y="318" text-anchor="end">server</text><text class="sub" x="150" y="494" text-anchor="end">At home</text>
+<line x1="470" y1="311" x2="505" y2="311" stroke="#f6f1e4" stroke-width="3" stroke-dasharray="5 4"/><g class="nd" data-i="2"><rect x="505" y="280" width="125" height="62" rx="10"/><text x="567" y="307" text-anchor="middle">Knowledge</text><text x="567" y="327" text-anchor="middle">Base</text></g>
+<line x1="470" y1="487" x2="543" y2="487" stroke="#f6f1e4" stroke-width="3" stroke-dasharray="5 4"/><g class="nd" data-i="4"><circle class="b" cx="567" cy="487" r="22"/></g><text class="sub" x="567" y="531" text-anchor="middle">Kitchen light</text></svg>
+<div class="steps" id="stp"></div>
+<div class="say"><div class="bub" id="sttx"></div></div>
+<button class="btn alt" id="stn" onclick="step()">Next step</button>
+</div>
+</section>
+
+<section class="chap">
+<h2>Components of NLP</h2>
+<div class="panel">
+<p>Kibo carries two blades, the two components of NLP. Tap each one.</p>
+<div class="two">
+<button class="card" onclick="reveal('nlu',this,1)"><h3>NLU</h3><b>Natural Language Understanding</b><p class="hidden" id="nlu">It helps the machine <b>understand and analyse</b> human language by extracting the metadata from the content, like concept, keyword, emotions, etc.</p></button>
+<button class="card blue" onclick="reveal('nlg',this,1)"><h3>NLG</h3><b>Natural Language Generation</b><p class="hidden" id="nlg">It acts as a translator that converts computerised text into natural language. Here, NLG generates speech or text to <b>communicate back</b>.</p></button>
+</div></div>
+</section>
+
+<section class="chap">
+<h2>NLP Tasks and Techniques</h2>
+<div class="panel demon">
+<p>Nine slayers, nine techniques. Pick a slayer below, then try the technique yourself.</p>
+<div class="tabs" role="tablist" id="tabs"></div>
+<div id="form"></div>
+</div>
+</section>
+
+<section class="chap">
+<h2>Applications of NLP</h2>
+<div class="panel">
+<p>Tap each application to see how NLP is used in everyday life.</p>
+<div class="tabs" id="apps"></div>
+<div class="def" id="appx">Pick an application above.</div>
+</div>
+</section>
+
+<section class="chap">
+<h2>Revision</h2>
+<div class="panel demon">
+<p>Answer all 20 questions to revise the whole chapter. Your score appears at the end.</p>
+<div class="hp"><div id="hp"></div></div>
+<h3 id="qq" style="font-size:28px"></h3><div id="qo"></div><div class="fb" id="fb"></div>
+</div>
+</section>
+<footer>Mission recap: NLP = understanding + generating language.</footer>
+</main>
+<script>
+const $=id=>document.getElementById(id);
+function slash(){const s=$('slash');s.classList.remove('go');void s.offsetWidth;s.classList.add('go')}
+function reveal(id,btn,keep){$(id).classList.remove('hidden');if(!keep)btn.classList.add('hidden');slash()}
+
+/* Episode 2 */
+const ST=[["🎙️","Alexa records your voice and sends the recording to the Amazon server for deeper analysis."],["✂️","The instruction is broken into individual sounds."],["🔎","Each sound is compared with the memory database to find the closest matching pronunciation."],["🧠","Important words are identified to understand the task: turn on, kitchen, light."],["💡","The server sends the answer back, the kitchen light turns on, and Alexa speaks it out."]];
+let si=-1;
+$('stp').innerHTML=ST.map(()=>'<i></i>').join('');
+function step(){si=(si+1)%ST.length;[...$('stp').children].forEach((e,i)=>e.classList.toggle('on',i<=si));document.querySelectorAll('#flow [data-i]').forEach(n=>n.classList.toggle('on',+n.dataset.i<=si));$('sttx').textContent=ST[si][1];$('stn').textContent=si==ST.length-1?'Replay':'Next step';slash()}
+step();
+
+/* Episode 4 */
+const stop=new Set("can you please the a an is are of to i in for it and".split(" "));
+const tok=s=>s.match(/[\w’']+|[^\s\w]/g)||[];
+const stemData={playing:["play","play"],plays:["play","play"],crown:["crow","crown"],sings:["sing","sing"],singing:["sing","sing"],sung:["sung","sing"],sang:["sang","sing"]};
+const sent=[["I really like the movie.","Positive"],["I am not sure if I like the theme.","Neutral"],["The movie is dreadful.","Negative"]];
+let sc=0;
+const FORMS={
+"Sentence cut":()=>`<p>The first step: break a paragraph into sentences. Edit the text below.</p><input type="text" id="i1" value="The Republic Day of India is celebrated every year on 26th January. The Constitution of India came into effect on this day in the year 1950. This is the national festival of India." aria-label="Paragraph"><div id="o1"></div>`,
+"Token cut":()=>`<p>Break text into small chunks called tokens: words or punctuation.</p><input type="text" id="i2" value="KIPS offers IT books for students." aria-label="Sentence"><div class="chips" id="o2"></div>`,
+"Stop word slash":()=>`<p>Tap the words with little meaning to slash them away. Keep the important ones!</p><div class="chips" id="o3"></div><div class="fb" id="f3"></div>`,
+"Root form":()=>`<p>Tap a word. <b>Stemming</b> chops affixes off. <b>Lemmatisation</b> finds the dictionary base word.</p><div class="chips" id="o4"></div><div class="def" id="f4">Pick a word.</div>`,
+"Mood reading":()=>`<p>Sentiment analysis finds the feeling in text. Judge this sentence:</p><div class="def" id="o5"></div><div id="b5"></div><div class="fb" id="f5"></div>`,
+"Part of speech":()=>`<p>After tokenisation, PoS tagging adds a part of speech to each token. Tap a word to tag it.</p><div class="chips" id="o6"></div>`,
+"Speech":()=>`<p>This converts speech to text. It is a real challenge because people speak so differently. Tap a challenge.</p><div class="chips" id="o7"></div><div class="def" id="f7">Pick a challenge.</div>`,
+"NER":()=>`<p>NER pulls entities out of text. Tap each part of the sentence.</p><div class="chips" id="o8"></div><div class="def">Here, the name (Govind) has a relationship, “lives in”, with the place (Delhi).</div>`,
+"Topic":()=>`<p>Topic analysis finds the recurring topic and tags documents, paragraphs and sentences. Which tag fits?</p><div class="def">“My brand new gadget is a defective piece.”</div><div id="o9"></div><div class="fb" id="f9"></div>`
+};
+const LB={"Sentence cut":["⚡","Zenitsu","Sentence Segmentation","Thunder Breath! One fast slash splits a paragraph into sentences."],
+"Token cut":["🌊","Tanjiro","Tokenisation","Water Breath! Flow through the text and cut it into small tokens."],
+"Mood reading":["🐗","Inosuke","Sentiment Analysis","Beast Breath! Sniff out the feeling hiding in a sentence."],
+"Root form":["🔥","Rengoku","Stemming and Lemmatisation","Flame Breath! Burn away the extra endings and reach the root word."],
+"Stop word slash":["🗡️","Giyu","Stop Word Removal","Calm blade! Remove the words with little meaning and keep the important ones."],
+"Part of speech":["🦋","Shinobu","Part of Speech Tagging","Insect Breath! Pin a label on every token."],
+"Speech":["🎋","Nezuko","Speech Recognition","Mmm-hmm! Listening carefully is the first step to understanding."],
+"NER":["🌫️","Muichiro","Named Entity Recognition","Mist Breath! Spot the people and places hiding in the fog of words."],
+"Topic":["🌸","Mitsuri","Topic Analysis","Love Breath! Find what the text is really about."]};
+const ORDER=["Sentence cut","Token cut","Mood reading","Root form","Stop word slash","Part of speech","Speech","NER","Topic"];
+const DEF={"Sentence cut":"This is the first step of NLP tasks. It is used to break the paragraph into different sentences.",
+"Token cut":"It is a process of breaking speech or text into smaller chunks called tokens. These tokens can be an individual word or clauses.",
+"Mood reading":"NLP machines determine the intent of a sentence. It is the process of classifying sentiments into text.",
+"Root form":"Stemming simplifies a word into its root word by removing affixes. Lemmatisation reduces the word to its lemma, the base word found in the dictionary, and keeps the context of the word as it is.",
+"Stop word slash":"This is an important step of NLP. It removes the words having little or no relevance to the meaning of the speech.",
+"Part of speech":"After tokenisation, Part of Speech (PoS) tagging involves adding the part of speech type to each token.",
+"Speech":"This is used to convert speech to text. It is a real challenge as different people speak with different accents, grammar and voice modulation.",
+"NER":"This is the most popular task of NLP, which involves extracting entities from the text.",
+"Topic":"This technique allows us to extract the meaning from the text by identifying the recurring topic. The NLP machine can tag documents, paragraphs and sentences with appropriate topics."};
+const EX={"Sentence cut":["“The Republic Day of India is celebrated every year on 26th January. The Constitution of India came into effect on this day in the year 1950.” splits into <b>2 sentences</b>.","“I like cricket. Do you like it too? Let’s play!” splits into <b>3 sentences</b>.","“The bell rang. School was over.” splits into <b>2 sentences</b>."],
+"Token cut":["“KIPS offers IT books for students.” → “KIPS”, “offers”, “IT”, “books”, “for”, “students”, “.”","“I love pizza!” → “I”, “love”, “pizza”, “!”","“Hari plays cricket.” → “Hari”, “plays”, “cricket”, “.”"],
+"Mood reading":["“I really like the movie.” → <b>Positive</b>","“I am not sure if I like the theme.” → <b>Neutral</b>","“The movie is dreadful.” → <b>Negative</b>"],
+"Root form":["Stemming: “playing” → “play”","Stemming can go wrong: “crown” → “crow” (removing the “n” changes the meaning)","Lemmatisation: sing, sings, singing, sang and sung all → lemma “sing”"],
+"Stop word slash":["“Can you please play the song I’m Happy?” → remove Can, you, please, the; keep <b>play, song, I’m Happy</b>","“Please open the door” → remove Please, the; keep <b>open, door</b>","“Can you please show the weather?” → remove Can, you, please, the; keep <b>show, weather</b>"],
+"Part of speech":["“Company can have a better customer service.” → Company: Noun, can: Verb, have: Verb, a: Article, better: Adjective, customer service: Noun, “.”: Punctuation","“The dog barks.” → The: Article, dog: Noun, barks: Verb","“She has a red kite.” → She: Pronoun, has: Verb, a: Article, red: Adjective, kite: Noun"],
+"Speech":["Saying “Alexa, play music” to a smart speaker: the speech is converted to text before the command is understood.","Voice typing: you speak a message to your phone and it appears as written text.","Two people with different accents say the same word, and the machine must still recognise it."],
+"NER":["“Govind lives in Delhi.” → Govind: Person, Delhi: Place, “lives in”: relationship","“Sundar works at Google.” → Sundar: Person, Google: Organisation","“Republic Day is celebrated on 26th January.” → Republic Day: Event, 26th January: Date"],
+"Topic":["“My brand new gadget is a defective piece.” → <b>Manufacturing Issue</b>","“The parcel reached me after two weeks.” → <b>Delivery Issue</b>","“The customer care agent was very helpful.” → <b>Customer Service</b>"]};
+const TRY={"Sentence cut":"edit the paragraph and watch it split.","Token cut":"type a sentence to see its tokens.","Mood reading":"judge the feeling of the sentence.","Root form":"tap a word.","Stop word slash":"tap the words with little meaning to remove them.","Part of speech":"tap a word to tag it.","Speech":"tap a challenge.","NER":"tap each part of the sentence.","Topic":"choose the tag that fits."};
+const tabs=$('tabs');
+ORDER.forEach(k=>{const b=document.createElement('button');b.textContent=LB[k][2];b.dataset.k=k;b.setAttribute('role','tab');b.onclick=()=>show(k);tabs.appendChild(b)});
+function show(k){[...tabs.children].forEach(b=>b.setAttribute('aria-selected',b.dataset.k==k));const L=LB[k];$('form').innerHTML=`<h3 style="font-size:30px;color:var(--gold);margin-bottom:6px">${L[2]}</h3><div class="say"><div class="bub"><b>${L[1]}:</b> ${L[3]}</div></div><div class="def"><b>Definition:</b> ${DEF[k]}</div><div class="def ex"><b>Examples:</b><ul>${EX[k].map(x=>'<li>'+x+'</li>').join('')}</ul></div><p class="try"><b>Try it:</b> ${TRY[k]}</p>`+FORMS[k]().replace(/^<p>.*?<\/p>/,'');slash();
+ if(k=="Part of speech"){const w=[["Company","Noun"],["can","Verb"],["have","Verb"],["a","Article"],["better","Adjective"],["Customer service","Noun"],[".","Punctuation"]];$('o6').innerHTML=w.map(x=>`<button class="chip" data-t="${x[1]}">${x[0]}</button>`).join('');$('o6').onclick=e=>{const c=e.target.closest('.chip');if(!c)return;c.classList.add('tok');c.textContent=c.textContent.split(' · ')[0]+' · '+c.dataset.t;slash()}}
+ if(k=="Speech"){const d={"Accents":"Different people pronounce the same words in different ways.","Grammar":"People speak with their own grammar, not always in neat sentences.","Voice modulation":"Voices rise, fall, speed up and slow down, which changes the sound the machine hears."};$('o7').innerHTML=Object.keys(d).map(x=>`<button class="chip">${x}</button>`).join('');$('o7').onclick=e=>{const c=e.target.closest('.chip');if(!c)return;$('f7').textContent=d[c.textContent];slash()}}
+ if(k=="NER"){const w=[["Govind","Person"],["lives in","Relationship"],["Delhi","Place"]];$('o8').innerHTML=w.map(x=>`<button class="chip" data-t="${x[1]}">${x[0]}</button>`).join('');$('o8').onclick=e=>{const c=e.target.closest('.chip');if(!c)return;c.classList.add('tok');c.textContent=c.textContent.split(' · ')[0]+' · '+c.dataset.t;slash()}}
+ if(k=="Topic"){$('o9').innerHTML=["Manufacturing Issue","Weather Report","Sports News"].map((t,i)=>`<button class="opt" data-ok="${i==0?1:0}">${t}</button>`).join('');$('o9').onclick=e=>{const b=e.target.closest('.opt');if(!b)return;if(b.dataset.ok==1){b.classList.add('ok');$('f9').textContent='Correct! The machine tags it as a Manufacturing Issue.';slash()}else{b.classList.add('no');$('f9').textContent='Not this one. Look at “defective piece”.'}}}
+ if(k=="Sentence cut"){const f=()=>{const p=$('i1').value.trim().split(/(?<=[.!?])\s+/).filter(Boolean);$('o1').innerHTML=p.map((s,i)=>`<div class="mini" style="margin:6px 0"><b>${i+1}.</b> ${esc(s)}</div>`).join('')};$('i1').oninput=f;f()}
+ if(k=="Token cut"){const f=()=>{$('o2').innerHTML=tok($('i2').value).map((t,i)=>`<span class="chip tok" style="animation-delay:${i*60}ms">"${esc(t)}"</span>`).join('')};$('i2').oninput=f;f()}
+ if(k=="Stop word slash"){const w=tok("Can you please play the song I’m Happy?").filter(t=>t!="?");let left=w.filter(t=>stop.has(t.toLowerCase())).length;$('o3').innerHTML=w.map(t=>`<button class="chip" data-s="${stop.has(t.toLowerCase())?1:0}">${esc(t)}</button>`).join('');
+  $('o3').onclick=e=>{const c=e.target.closest('.chip');if(!c||c.classList.contains('cut'))return;if(c.dataset.s==1){c.classList.add('cut');left--;slash();$('f3').textContent=left?'Clean cut!':'Done! Left: play, song, I’m, Happy'}else $('f3').textContent='No! “'+c.textContent+'” is important.'}}
+ if(k=="Root form"){$('o4').innerHTML=Object.keys(stemData).map(w=>`<button class="chip">${w}</button>`).join('');$('o4').onclick=e=>{const w=e.target.textContent;if(!stemData[w])return;const[s,l]=stemData[w];$('f4').innerHTML=`<b>${w}</b> → stem: <b>${s}</b> · lemma: <b>${l}</b>${w=="crown"?'<br>Stemming cut the “n” and changed the meaning! Lemmatisation kept it safe.':''}${w=="sung"||w=="sang"?'<br>Sing, sang and sung all share the lemma “sing”.':''}`}}
+ if(k=="Mood reading"){const n=()=>{const s=sent[sc%3];$('o5').textContent='“'+s[0]+'”';$('b5').innerHTML=['Positive','Neutral','Negative'].map(m=>`<button class="btn alt" style="margin-right:8px" onclick="mood('${m}')">${m}</button>`).join('');$('f5').textContent=''};window.mood=m=>{const s=sent[sc%3];if(m==s[1]){$('f5').textContent='Correct! It is '+s[1]+'.';slash();sc++;setTimeout(n,1300)}else $('f5').textContent='Not quite. Read the feeling again.'};n()}
+}
+function esc(s){return s.replace(/[&<>"]/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;'}[c]))}
+show("Sentence cut");
+const SEC=[...document.querySelectorAll('.chap')],menu=$('menu');
+SEC.forEach((s,i)=>{s.id=s.id||'s'+i;const b=document.createElement('button');b.textContent=s.querySelector('h2').textContent;b.onclick=()=>s.scrollIntoView();menu.appendChild(b)});
+function openMenu(){menu.classList.remove('hidden');$('c1').scrollIntoView()}
+addEventListener('scroll',()=>{let a=0;SEC.forEach((s,i)=>{if(s.getBoundingClientRect().top<140)a=i});[...menu.children].forEach((b,i)=>b.classList.toggle('on',i==a))});
+
+/* Episode 5 */
+const AP={"📧 Email filters":"Gmail sorts mail into Promotions, Social, Primary or Spam. Keyword extraction reads subject lines and matches them with tags.","🔍 Search engines":"Bing and Google suggest results from your words and can even understand your intent.","🗣️ Digital assistants":"Alexa (Amazon), Siri (Apple), Google Assistant (Google) and Copilot (Microsoft) turn voice into text and send commands to the cloud.","💬 Chatbots":"They understand questions and reply in customer service, information retrieval and appointment booking.","🧭 Navigation":"Google Maps, Apple Maps, Waze and HERE WeGo take spoken directions and share real-time traffic and route options.","📱 Social media":"NLP reads reviews and posts to understand feelings, helping companies learn about customer satisfaction and brand perception."};
+Object.keys(AP).forEach(k=>{const b=document.createElement('button');b.textContent=k.replace(/^\S+\s/,'');b.onclick=()=>{$('appx').textContent=AP[k];slash()};$('apps').appendChild(b)});
+
+/* Boss */
+const Q=[["NLP is a domain of which field?",["Web design","Artificial Intelligence","Electronics"],1],["NLP lets us give commands to computers using:",["Keyboard only","Mouse only","Human languages"],2],["In Alexa’s working, the instruction is broken into:",["Pictures","Individual sounds","Numbers only"],1],["NLP compares words with their source content, called the:",["Token Bank","Sentence Base","Knowledge Base"],2],["How many components does NLP have?",["Three","Two","Five"],1],["What is the full form of NLU?",["New Language Update","Natural Language Understanding","Natural Logic Unit"],1],["Which component extracts concepts, keywords and emotions from content?",["NLG","NLU","Tokenisation"],1],["Which is the first step of NLP tasks?",["Stemming","Speech recognition","Sentence segmentation"],2],["Stemming simplifies “playing” to:",["played","play","player"],1],["Sang, sung and singing all have the lemma:",["song","sink","sing"],2],["In “Can you please play the song I’m Happy?”, which word is kept after stop word removal?",["please","play","the"],1],["In “Company can have a better customer service”, “better” is a:",["Noun","Verb","Adjective"],2],["Which task converts speech to text?",["Tokenisation","Speech recognition","Topic analysis"],1],["In “Govind lives in Delhi”, Govind and Delhi are:",["Stop words","Stems","Entities"],2],["“My brand new gadget is a defective piece” is tagged as:",["Sports","Travel","Manufacturing Issue"],2],["Which application sorts Gmail into Promotions, Social, Primary or Spam?",["Navigation","Email filters","Chatbots"],1],["What does NLP stand for?",["Natural Language Processing","New Logic Programming","Network Language Protocol"],0],["Which component turns computer text into natural language?",["NLU","NLG","NLP"],1],["Which step breaks text into small chunks called tokens?",["Tokenisation","Sentiment analysis","Stemming"],0],["“The movie is dreadful.” What is its sentiment?",["Positive","Neutral","Negative"],2]];
+let qi=0,hp=100,score=0,lock=false;
+function ask(){if(qi==0)score=0;$('hp').style.width=(qi/Q.length*100)+'%';if(qi>=Q.length){$('qq').textContent='Revision complete! Your score: '+score+' / '+Q.length;$('qo').innerHTML='<button class="btn" onclick="qi=0;hp=100;$(\'hp\').style.width=\'100%\';ask()">Try again</button>';$('fb').textContent='';return}
+ const q=Q[qi];$('qq').textContent=(qi+1)+'. '+q[0];$('qo').innerHTML=q[1].map((o,i)=>`<button class="opt" data-i="${i}">${o}</button>`).join('')}
+$('qo').onclick=e=>{const b=e.target.closest('.opt');if(!b)return;if(lock)return;lock=true;const c=Q[qi][2],ok=+b.dataset.i==c;if(ok){score++;slash()}[...$('qo').children].forEach((x,i)=>{if(i==c)x.classList.add('ok')});if(!ok)b.classList.add('no');$('fb').textContent=ok?'Correct!':'Not quite. The right answer is shown in green.';qi++;setTimeout(()=>{lock=false;ask();if(qi<Q.length)$('fb').textContent=''},1400)};
+ask();
+</script></body></html>
